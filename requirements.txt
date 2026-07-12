@@ -1,0 +1,5 @@
+# No third-party dependencies. This project runs on the Python 3.11+ standard
+# library only. The math (tokenization, TF-IDF, cosine similarity, overlap
+# entailment) and all guardrail detectors are implemented from scratch in
+# evaluators.py. numpy, pandas, scikit-learn, and matplotlib are intentionally
+# not used.

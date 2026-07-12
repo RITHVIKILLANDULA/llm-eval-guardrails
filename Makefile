@@ -1,6 +1,9 @@
-.PHONY: demo test clean
+.PHONY: demo analytics test clean
 
 demo:
+	python3 interactive.py
+
+analytics:
 	python3 dashboard.py
 
 test:

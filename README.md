@@ -70,14 +70,22 @@ regression check report it rather than papering over it.
 ## Running it
 
 ```
-make demo   # runs the engine and writes reports/index.html
-make test   # runs the stdlib test suite
+make demo       # builds the interactive "Evaluate a Response" page -> reports/index.html
+make analytics  # the static scorecard dashboard (the older view)
+make test       # runs the stdlib test suite
 ```
 
-`make demo` runs the full pipeline: load 40 fixture cases, score three responses
-each across every applicable dimension, aggregate the scorecard, detect
-regressions, collect failing cases, and render a self-contained dashboard to
-`reports/index.html`. The page has no external dependencies and no network calls.
+`make demo` builds an interactive live demo. It exports the real engine — the
+smoothed TF-IDF vocabulary, the fixture presets, the per-dimension thresholds,
+and the v1/v2/v3 scoreboard — as inline JSON, then re-implements the exact
+scoring math (overlap-entailment faithfulness, TF-IDF cosine relevance, keypoint
+coverage, JSON-parse format check, and the PII/injection/toxicity/refusal
+guardrails) in vanilla JavaScript. You pick a prompt and its context, edit the
+model response, and watch the five dimension bars and four guardrail lights
+update live as you type — try to break it with an email address or an injection
+string. I verified the JS is bit-for-bit identical to `harness.run()` across
+every preset and version. `make analytics` renders the older static scorecard
+via `dashboard.py`. Both pages are self-contained with no external requests.
 
 ## Layout
 
@@ -88,7 +96,10 @@ regressions, collect failing cases, and render a self-contained dashboard to
   plus the per-dimension pass thresholds. Standard library only.
 - `harness.py` — runs every response through the evaluators and aggregates the
   scorecard, pass rates, incident counts, regressions, and failing cases.
-- `dashboard.py` — runs the harness and renders the demo through `dashkit.py`.
+- `interactive.py` — exports the real engine to inline JSON and writes the
+  self-contained interactive "Evaluate a Response" page (the `make demo` target).
+- `dashboard.py` — runs the harness and renders the static scorecard through
+  `dashkit.py` (the `make analytics` target).
 - `tests/` — a stdlib runner (`run.py`) and the test modules.
 
 ## Honest scope
